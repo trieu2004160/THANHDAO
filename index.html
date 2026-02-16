@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Chúc mừng 20/10</title>
+    <title>Chúc mừng năm mới</title>
     <link
         href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&display=swap"
         rel="stylesheet">
@@ -19,11 +19,40 @@
         body {
             margin: 0;
             padding: 0;
-            background: linear-gradient(135deg, #fffafa);
+            background: radial-gradient(circle at top, #0f1b3d 0%, #0b1026 45%, #070a18 100%);
             overflow: hidden;
             font-family: "Mali", cursive;
             height: 100vh;
             position: relative;
+        }
+
+        .sparkle {
+            position: fixed;
+            top: -10px;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
+            border-radius: 50%;
+            opacity: 0.9;
+            z-index: 0;
+            pointer-events: none;
+            animation: sparkleFall linear;
+        }
+
+        @keyframes sparkleFall {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.9;
+            }
+
+            70% {
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(110vh) scale(0.3);
+                opacity: 0;
+            }
         }
 
         .center-message {
@@ -31,12 +60,12 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 240, 245, 0.9));
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(235, 245, 255, 0.9));
             padding: 40px 50px;
             border-radius: 30px;
             font-size: 1.6rem;
             font-weight: 400;
-            color: #c2185b;
+            color: #1e3c72;
             text-align: center;
             box-shadow: 0 20px 60px rgba(216, 27, 96, 0.3),
                 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
@@ -65,7 +94,7 @@
             font-size: 2rem;
             margin-bottom: 15px;
             font-weight: 700;
-            background: linear-gradient(45deg, #d81b60, #f06292, #d81b60);
+            background: linear-gradient(45deg, #ff8a00, #ffd200, #ff8a00);
             background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -179,7 +208,7 @@
 
         .popup p {
             font-size: 1.1rem;
-            color: #d81b60;
+            color: #1e3c72;
             line-height: 1.6;
             margin-bottom: 20px;
             font-weight: 500;
@@ -375,10 +404,10 @@
 <body>
     <!-- Thông điệp chúc mừng-->
     <div class="center-message">
-        <strong>Chúc mừng 20-10</strong> <!--Sửa tiêu đề chúc mừng ở đây-->
+        <strong>Chúc mừng năm mới 2026</strong> <!--Sửa tiêu đề chúc mừng ở đây-->
         <span id="centerText">
-            Ngày Phụ nữ Việt Nam<br> <!-- Sử lời nhắn hiển thị đầu ở đây-->
-            Mong bạn luôn rạng rỡ như những bó hoa!
+            Năm mới mở ra, mong em luôn bình an, đủ đầy và thật rực rỡ.<br> <!-- Sử lời nhắn hiển thị đầu ở đây-->
+            Chạm vào món quà rơi xuống để nhận lời chúc riêng cho em ✨
         </span>
     </div>
 
@@ -400,47 +429,46 @@
     <script>
         //Sửa ảnh và lời nhắn ở đây
         const messages = [
-          {
-    img: "./assets/a1.jpg",
-    text: "Chúc bạn luôn rạng rỡ như ánh nắng ban mai và tỏa sáng như ngàn vì sao!"
-},
-{
-    img: "./assets/a2.jpg",
-    text: "20/10 – ngày của bạn! Mong bạn luôn hạnh phúc và được yêu thương thật nhiều 💖"
-},
-{
-    img: "./assets/a3.jpg",
-    text: "Chúc bạn mỗi ngày đều tràn đầy năng lượng tích cực và niềm vui bất tận!"
-},
-{
-    img: "./assets/a4.jpg",
-    text: "Mong rằng nụ cười của bạn sẽ là lý do khiến thế giới tươi đẹp hơn 🌸"
-},
-{
-    img: "./assets/a5.jpg",
-    text: "Chúc bạn luôn có những khoảnh khắc thật đáng nhớ và ngọt ngào trong cuộc sống!"
-},
-{
-    img: "./assets/a6.jpg",
-    text: "Chúc bạn nhận được thật nhiều lời yêu thương, hoa tươi và cả những món quà xinh xắn!"
-},
-{
-    img: "./assets/a7.jpg",
-    text: "Cảm ơn bạn vì đã mang đến niềm vui và sự ấm áp cho mọi người xung quanh 💕"
-},
-{
-    img: "./assets/a8.jpg",
-    text: "20/10 chúc bạn luôn là phiên bản tuyệt vời nhất của chính mình!"
-},
-{
-    img: "./assets/a9.jpg",
-    text: "Bạn xứng đáng được yêu thương không chỉ hôm nay mà là mỗi ngày trong năm 🌷"
-},
-{
-    img: "./assets/a10.jpg",
-    text: "Chúc bạn luôn tự tin, xinh đẹp và tỏa sáng trên hành trình của riêng mình ✨"
-}
-
+            {
+                img: "./assets/a1.jpg",
+                text: "Chúc em năm mới an khang, tiền vào như nước, nụ cười luôn ở lại!"
+            },
+            {
+                img: "./assets/a2.jpg",
+                text: "2026 rực rỡ như pháo hoa 🎆 – mong em gặp thật nhiều may mắn và tiếng cười!"
+            },
+            {
+                img: "./assets/a3.jpg",
+                text: "Chúc mọi dự định của em nở hoa đúng hẹn, mỗi ngày đều đáng nhớ ✨"
+            },
+            {
+                img: "./assets/a4.jpg",
+                text: "Một năm mới bình an, sức khỏe dồi dào và niềm vui lấp lánh 💫"
+            },
+            {
+                img: "./assets/a5.jpg",
+                text: "Mong em luôn có những khoảnh khắc ấm áp bên người thương yêu nhất!"
+            },
+            {
+                img: "./assets/a6.jpg",
+                text: "Chúc em vạn sự như ý, công việc hanh thông, lòng mình an yên 🎊"
+            },
+            {
+                img: "./assets/a7.jpg",
+                text: "Năm mới, tâm mới, khí thế mới – cứ tỏa sáng theo cách em muốn!"
+            },
+            {
+                img: "./assets/a8.jpg",
+                text: "Chúc em đủ đầy niềm vui, đủ ấm yêu thương, ước mơ đủ lớn để bay 🌟"
+            },
+            {
+                img: "./assets/a9.jpg",
+                text: "Mỗi ngày trôi qua đều là một điều đáng biết ơn – chúc em luôn hạnh phúc!"
+            },
+            {
+                img: "./assets/a10.jpg",
+                text: "Chúc em năm mới bứt phá, trái tim rực rỡ và ngập tràn may mắn 🍀"
+            }
         ];
 
         let currentMessageIndex = 0;
@@ -463,7 +491,7 @@
 
         function createHeartExplosion(x, y) {
             //Thay icon khi ấn thư, hoa, quà
-            const hearts = ['💗'];
+            const hearts = ['✨', '🎆', '🎇', '🎊', '💫'];
             const numHearts = 12;
 
             for (let i = 0; i < numHearts; i++) {
@@ -509,6 +537,20 @@
             }, 8000);
         }
 
+        function createSparkle() {
+            const sparkle = document.createElement("div");
+            sparkle.classList.add("sparkle");
+            sparkle.style.left = Math.random() * window.innerWidth + "px";
+            const duration = Math.random() * 4 + 4;
+            sparkle.style.animationDuration = `${duration}s`;
+
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, duration * 1000);
+        }
+
         function showPopup() {
             const message = messages[currentMessageIndex];
             popupImage.src = message.img;
@@ -541,6 +583,10 @@
         setInterval(() => {
             createFallingLetter();
         }, 1000);
+
+        setInterval(() => {
+            createSparkle();
+        }, 400);
     </script>
 
 </body>
